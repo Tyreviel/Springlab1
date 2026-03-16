@@ -3,6 +3,7 @@ package com.example.springlab1.controller;
 import com.example.springlab1.dto.CreateWineDTO;
 import com.example.springlab1.dto.UpdateWineDTO;
 import com.example.springlab1.dto.WineDTO;
+import com.example.springlab1.exception.ResourceNotFoundException;
 import com.example.springlab1.service.WineService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,7 +67,9 @@ public class WineController {
 
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable Long id, Model model) {
-        wineService.findForUpdate(id).ifPresent(dto -> model.addAttribute("wine", dto));
+        UpdateWineDTO dto = wineService.findForUpdate(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Wine with ID " + id + " not found"));
+        model.addAttribute("wine", dto);
         return "wine-update-form";
     }
 

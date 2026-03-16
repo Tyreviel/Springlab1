@@ -3,6 +3,7 @@ package com.example.springlab1.service;
 import com.example.springlab1.dto.CreateWineDTO;
 import com.example.springlab1.dto.UpdateWineDTO;
 import com.example.springlab1.dto.WineDTO;
+import com.example.springlab1.exception.ResourceNotFoundException;
 import com.example.springlab1.mapper.WineMapper;
 import com.example.springlab1.model.Wine;
 import com.example.springlab1.repository.WineRepository;
@@ -46,11 +47,11 @@ public class WineService {
     }
 
     @Transactional
-    public Optional<WineDTO> update(UpdateWineDTO updateDTO) {
+    public WineDTO update(UpdateWineDTO updateDTO) {
         return wineRepository.findById(updateDTO.getId()).map(existingWine -> {
             wineMapper.updateEntity(updateDTO, existingWine);
             return wineMapper.toDTO(wineRepository.save(existingWine));
-        });
+        }).orElseThrow(() -> new ResourceNotFoundException("Wine with ID " + updateDTO.getId() + " not found"));
     }
 
     public Optional<WineDTO> findById(Long id) {
@@ -63,6 +64,9 @@ public class WineService {
 
     @Transactional
     public void deleteById(Long id) {
+        if (!wineRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Wine with ID " + id + " not found");
+        }
         wineRepository.deleteById(id);
     }
 }

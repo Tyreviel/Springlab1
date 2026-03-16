@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Error</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .error-container {
+            text-align: center;
+            padding: 50px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .error-code {
+            font-size: 72px;
+            color: #d32f2f;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="error-container">
+        <div class="error-code">Oops!</div>
+        <h2>Something went wrong</h2>
+        <p th:text="${errorMessage}">Error message will appear here.</p>
+        <br>
+        <a th:href="@{/wines}" class="btn btn-primary">Back to Wine List</a>
+    </div>
+</div>
+</body>
+</html>
