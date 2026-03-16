@@ -14,7 +14,7 @@ public class UpdateWineDTO {
 
     @NotNull(message = "Year is required")
     @Min(value = 1800, message = "Year must be at least 1800")
-    private Integer year;
+    private Integer vintageYear;
 
     @NotBlank(message = "Country cannot be blank")
     private String country;
@@ -34,8 +34,8 @@ public class UpdateWineDTO {
     public String getGrapes() { return grapes; }
     public void setGrapes(String grapes) { this.grapes = grapes; }
 
-    public Integer getYear() { return year; }
-    public void setYear(Integer year) { this.year = year; }
+    public Integer getVintageYear() { return vintageYear; }
+    public void setVintageYear(Integer vintageYear) { this.vintageYear = vintageYear; }
 
     public String getCountry() { return country; }
     public void setCountry(String country) { this.country = country; }

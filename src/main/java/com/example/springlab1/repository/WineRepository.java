@@ -17,6 +17,6 @@ public interface WineRepository extends JpaRepository<Wine, Long>, ListCrudRepos
     Page<Wine> findByCountryContainingIgnoreCaseOrProducerContainingIgnoreCaseOrGrapesContainingIgnoreCase(
             String country, String producer, String grapes, Pageable pageable);
             
-    List<Wine> findByYear(Integer year);
+    List<Wine> findByVintageYear(Integer vintageYear);
     List<Wine> findByCountryIgnoreCase(String country);
 }

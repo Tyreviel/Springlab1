@@ -12,7 +12,7 @@ public class WineMapper {
     public Wine toEntity(CreateWineDTO dto) {
         Wine wine = new Wine();
         wine.setGrapes(dto.getGrapes());
-        wine.setYear(dto.getYear());
+        wine.setVintageYear(dto.getVintageYear());
         wine.setCountry(dto.getCountry());
         wine.setRegion(dto.getRegion());
         wine.setProducer(dto.getProducer());
@@ -22,7 +22,7 @@ public class WineMapper {
 
     public void updateEntity(UpdateWineDTO dto, Wine wine) {
         wine.setGrapes(dto.getGrapes());
-        wine.setYear(dto.getYear());
+        wine.setVintageYear(dto.getVintageYear());
         wine.setCountry(dto.getCountry());
         wine.setRegion(dto.getRegion());
         wine.setProducer(dto.getProducer());
@@ -33,7 +33,7 @@ public class WineMapper {
         WineDTO dto = new WineDTO();
         dto.setId(wine.getId());
         dto.setGrapes(wine.getGrapes());
-        dto.setYear(wine.getYear());
+        dto.setVintageYear(wine.getVintageYear());
         dto.setCountry(wine.getCountry());
         dto.setRegion(wine.getRegion());
         dto.setProducer(wine.getProducer());
@@ -46,7 +46,7 @@ public class WineMapper {
         UpdateWineDTO dto = new UpdateWineDTO();
         dto.setId(wine.getId());
         dto.setGrapes(wine.getGrapes());
-        dto.setYear(wine.getYear());
+        dto.setVintageYear(wine.getVintageYear());
         dto.setCountry(wine.getCountry());
         dto.setRegion(wine.getRegion());
         dto.setProducer(wine.getProducer());

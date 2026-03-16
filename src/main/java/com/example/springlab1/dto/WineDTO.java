@@ -4,7 +4,7 @@ public class WineDTO {
 
     private Long id;
     private String grapes;
-    private Integer year;
+    private Integer vintageYear;
     private String country;
     private String region;
     private String producer;
@@ -17,8 +17,8 @@ public class WineDTO {
     public String getGrapes() { return grapes; }
     public void setGrapes(String grapes) { this.grapes = grapes; }
 
-    public Integer getYear() { return year; }
-    public void setYear(Integer year) { this.year = year; }
+    public Integer getVintageYear() { return vintageYear; }
+    public void setVintageYear(Integer vintageYear) { this.vintageYear = vintageYear; }
 
     public String getCountry() { return country; }
     public void setCountry(String country) { this.country = country; }

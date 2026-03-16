@@ -18,7 +18,8 @@ public class Wine {
 
     @NotNull(message = "Year is required")
     @Min(value = 1800, message = "Year must be at least 1800")
-    private Integer year;
+    @Column(name = "vintage_year")
+    private Integer vintageYear;
 
     @NotBlank(message = "Country cannot be blank")
     private String country;
@@ -34,9 +35,9 @@ public class Wine {
     // Constructors
     public Wine() {}
 
-    public Wine(String grapes, Integer year, String country, String region, String producer, String cru) {
+    public Wine(String grapes, Integer vintageYear, String country, String region, String producer, String cru) {
         this.grapes = grapes;
-        this.year = year;
+        this.vintageYear = vintageYear;
         this.country = country;
         this.region = region;
         this.producer = producer;
@@ -60,12 +61,12 @@ public class Wine {
         this.grapes = grapes;
     }
 
-    public Integer getYear() {
-        return year;
+    public Integer getVintageYear() {
+        return vintageYear;
     }
 
-    public void setYear(Integer year) {
-        this.year = year;
+    public void setVintageYear(Integer vintageYear) {
+        this.vintageYear = vintageYear;
     }
 
     public String getCountry() {
