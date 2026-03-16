@@ -12,7 +12,7 @@
     <div class="search-bar">
         <a th:href="@{/wines/add}" class="btn btn-primary">Add New Wine</a>
         <form th:action="@{/wines}" method="get" style="display: flex; gap: 10px; flex-grow: 1;">
-            <input type="text" name="search" th:value="${search}" placeholder="Search by country, producer or grapes..." class="search-input">
+            <input type="text" name="search" th:value="${search}" placeholder="Search by country, producer, grapes or appellation..." class="search-input">
             <button type="submit" class="btn btn-info">Search</button>
             <a th:href="@{/wines}" class="btn btn-info">Clear</a>
         </form>
@@ -26,6 +26,7 @@
             <th>Year</th>
             <th>Country</th>
             <th>Region</th>
+            <th>Appellation</th>
             <th>Producer</th>
             <th>Cru</th>
             <th>Actions</th>
@@ -38,6 +39,7 @@
             <td th:text="${wine.vintageYear}"></td>
             <td th:text="${wine.country}"></td>
             <td th:text="${wine.region}"></td>
+            <td th:text="${wine.appellation}"></td>
             <td th:text="${wine.producer}"></td>
             <td th:text="${wine.cru}"></td>
             <td>

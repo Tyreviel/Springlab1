@@ -27,6 +27,8 @@ public class Wine {
     @NotBlank(message = "Region cannot be blank")
     private String region;
 
+    private String appellation;
+
     @NotBlank(message = "Producer cannot be blank")
     private String producer;
 
@@ -35,11 +37,12 @@ public class Wine {
     // Constructors
     public Wine() {}
 
-    public Wine(String grapes, Integer vintageYear, String country, String region, String producer, String cru) {
+    public Wine(String grapes, Integer vintageYear, String country, String region, String appellation, String producer, String cru) {
         this.grapes = grapes;
         this.vintageYear = vintageYear;
         this.country = country;
         this.region = region;
+        this.appellation = appellation;
         this.producer = producer;
         this.cru = cru;
     }
@@ -83,6 +86,14 @@ public class Wine {
 
     public void setRegion(String region) {
         this.region = region;
+    }
+
+    public String getAppellation() {
+        return appellation;
+    }
+
+    public void setAppellation(String appellation) {
+        this.appellation = appellation;
     }
 
     public String getProducer() {

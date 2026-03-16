@@ -35,6 +35,11 @@
         </div>
 
         <div>
+            <label for="appellation">Appellation:</label>
+            <input type="text" th:field="*{appellation}" id="appellation">
+        </div>
+
+        <div>
             <label for="producer">Producer:</label>
             <input type="text" th:field="*{producer}" id="producer">
             <div th:if="${#fields.hasErrors('producer')}" th:errors="*{producer}" class="error"></div>

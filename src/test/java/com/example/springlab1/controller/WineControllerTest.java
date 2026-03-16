@@ -48,6 +48,7 @@ class WineControllerTest {
                 .param("vintageYear", "2020")
                 .param("country", "France")
                 .param("region", "Chablis")
+                .param("appellation", "Chablis Grand Cru")
                 .param("producer", "Laroche"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/wines"));

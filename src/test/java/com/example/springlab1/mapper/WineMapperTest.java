@@ -25,6 +25,7 @@ class WineMapperTest {
         dto.setVintageYear(2019);
         dto.setCountry("France");
         dto.setRegion("Rhone");
+        dto.setAppellation("Hermitage");
         dto.setProducer("Guigal");
         dto.setCru("Hermitage");
 
@@ -35,13 +36,14 @@ class WineMapperTest {
         assertEquals(dto.getVintageYear(), entity.getVintageYear());
         assertEquals(dto.getCountry(), entity.getCountry());
         assertEquals(dto.getRegion(), entity.getRegion());
+        assertEquals(dto.getAppellation(), entity.getAppellation());
         assertEquals(dto.getProducer(), entity.getProducer());
         assertEquals(dto.getCru(), entity.getCru());
     }
 
     @Test
     void toDTO_shouldMapAllFields() {
-        Wine wine = new Wine("Nebbiolo", 2017, "Italy", "Piedmont", "Gaja", "Barbaresco");
+        Wine wine = new Wine("Nebbiolo", 2017, "Italy", "Piedmont", "Barbaresco DOCG", "Gaja", "Barbaresco");
         wine.setId(1L);
 
         WineDTO dto = mapper.toDTO(wine);
@@ -52,13 +54,14 @@ class WineMapperTest {
         assertEquals(wine.getVintageYear(), dto.getVintageYear());
         assertEquals(wine.getCountry(), dto.getCountry());
         assertEquals(wine.getRegion(), dto.getRegion());
+        assertEquals(wine.getAppellation(), dto.getAppellation());
         assertEquals(wine.getProducer(), dto.getProducer());
         assertEquals(wine.getCru(), dto.getCru());
     }
 
     @Test
     void updateEntity_shouldUpdateExistingEntityFields() {
-        Wine wine = new Wine("Chardonnay", 2020, "France", "Burgundy", "Latour", "Corton");
+        Wine wine = new Wine("Chardonnay", 2020, "France", "Burgundy", "Chablis Grand Cru", "Latour", "Corton");
         wine.setId(1L);
         UpdateWineDTO updateDTO = new UpdateWineDTO();
         updateDTO.setId(1L);
@@ -66,6 +69,7 @@ class WineMapperTest {
         updateDTO.setVintageYear(2021);
         updateDTO.setCountry("USA");
         updateDTO.setRegion("Oregon");
+        updateDTO.setAppellation("Willamette Valley");
         updateDTO.setProducer("Ken Wright");
         updateDTO.setCru(null);
 
@@ -76,6 +80,7 @@ class WineMapperTest {
         assertEquals(2021, wine.getVintageYear());
         assertEquals("USA", wine.getCountry());
         assertEquals("Oregon", wine.getRegion());
+        assertEquals("Willamette Valley", wine.getAppellation());
         assertEquals("Ken Wright", wine.getProducer());
         assertNull(wine.getCru());
     }

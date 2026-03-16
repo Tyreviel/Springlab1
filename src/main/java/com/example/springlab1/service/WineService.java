@@ -35,8 +35,8 @@ public class WineService {
         if (query == null || query.trim().isEmpty()) {
             return findAll(pageable);
         }
-        return wineRepository.findByCountryContainingIgnoreCaseOrProducerContainingIgnoreCaseOrGrapesContainingIgnoreCase(
-                query, query, query, pageable).map(wineMapper::toDTO);
+        return wineRepository.findByCountryContainingIgnoreCaseOrProducerContainingIgnoreCaseOrGrapesContainingIgnoreCaseOrAppellationContainingIgnoreCase(
+                query, query, query, query, pageable).map(wineMapper::toDTO);
     }
 
     @Transactional

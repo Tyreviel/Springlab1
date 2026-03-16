@@ -22,6 +22,8 @@ public class UpdateWineDTO {
     @NotBlank(message = "Region cannot be blank")
     private String region;
 
+    private String appellation;
+
     @NotBlank(message = "Producer cannot be blank")
     private String producer;
 
@@ -42,6 +44,9 @@ public class UpdateWineDTO {
 
     public String getRegion() { return region; }
     public void setRegion(String region) { this.region = region; }
+
+    public String getAppellation() { return appellation; }
+    public void setAppellation(String appellation) { this.appellation = appellation; }
 
     public String getProducer() { return producer; }
     public void setProducer(String producer) { this.producer = producer; }

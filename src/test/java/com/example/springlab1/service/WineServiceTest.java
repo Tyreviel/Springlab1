@@ -38,7 +38,7 @@ class WineServiceTest {
     @BeforeEach
     void setUp() {
         wineService = new WineService(wineRepository, wineMapper);
-        wine = new Wine("Malbec", 2019, "Argentina", "Mendoza", "Catena", "Adrianna");
+        wine = new Wine("Malbec", 2019, "Argentina", "Mendoza", "Valle de Uco", "Catena", "Adrianna");
         wine.setId(1L);
     }
 
@@ -53,6 +53,7 @@ class WineServiceTest {
         assertNotNull(result);
         assertEquals(1, result.getContent().size());
         assertEquals("Malbec", result.getContent().get(0).getGrapes());
+        assertEquals("Valle de Uco", result.getContent().get(0).getAppellation());
     }
 
     @Test
@@ -62,6 +63,7 @@ class WineServiceTest {
         createDTO.setVintageYear(2019);
         createDTO.setCountry("Argentina");
         createDTO.setRegion("Mendoza");
+        createDTO.setAppellation("Valle de Uco");
         createDTO.setProducer("Catena");
         
         when(wineRepository.save(any(Wine.class))).thenReturn(wine);
@@ -70,6 +72,7 @@ class WineServiceTest {
 
         assertNotNull(result);
         assertEquals(1L, result.getId());
+        assertEquals("Valle de Uco", result.getAppellation());
         verify(wineRepository).save(any(Wine.class));
     }
 
@@ -81,6 +84,7 @@ class WineServiceTest {
         updateDTO.setVintageYear(2019);
         updateDTO.setCountry("Argentina");
         updateDTO.setRegion("Mendoza");
+        updateDTO.setAppellation("Valle de Uco Updated");
         updateDTO.setProducer("Catena");
 
         when(wineRepository.findById(1L)).thenReturn(Optional.of(wine));
@@ -90,6 +94,7 @@ class WineServiceTest {
 
         assertNotNull(result);
         assertEquals("Malbec Updated", result.getGrapes());
+        assertEquals("Valle de Uco Updated", result.getAppellation());
     }
 
     @Test

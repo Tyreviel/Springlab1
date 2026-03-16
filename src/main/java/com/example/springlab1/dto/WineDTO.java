@@ -7,6 +7,7 @@ public class WineDTO {
     private Integer vintageYear;
     private String country;
     private String region;
+    private String appellation;
     private String producer;
     private String cru;
 
@@ -25,6 +26,9 @@ public class WineDTO {
 
     public String getRegion() { return region; }
     public void setRegion(String region) { this.region = region; }
+
+    public String getAppellation() { return appellation; }
+    public void setAppellation(String appellation) { this.appellation = appellation; }
 
     public String getProducer() { return producer; }
     public void setProducer(String producer) { this.producer = producer; }

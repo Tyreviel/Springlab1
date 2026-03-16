@@ -15,6 +15,7 @@ public class WineMapper {
         wine.setVintageYear(dto.getVintageYear());
         wine.setCountry(dto.getCountry());
         wine.setRegion(dto.getRegion());
+        wine.setAppellation(dto.getAppellation());
         wine.setProducer(dto.getProducer());
         wine.setCru(dto.getCru());
         return wine;
@@ -25,6 +26,7 @@ public class WineMapper {
         wine.setVintageYear(dto.getVintageYear());
         wine.setCountry(dto.getCountry());
         wine.setRegion(dto.getRegion());
+        wine.setAppellation(dto.getAppellation());
         wine.setProducer(dto.getProducer());
         wine.setCru(dto.getCru());
     }
@@ -36,6 +38,7 @@ public class WineMapper {
         dto.setVintageYear(wine.getVintageYear());
         dto.setCountry(wine.getCountry());
         dto.setRegion(wine.getRegion());
+        dto.setAppellation(wine.getAppellation());
         dto.setProducer(wine.getProducer());
         dto.setCru(wine.getCru());
         return dto;
@@ -49,6 +52,7 @@ public class WineMapper {
         dto.setVintageYear(wine.getVintageYear());
         dto.setCountry(wine.getCountry());
         dto.setRegion(wine.getRegion());
+        dto.setAppellation(wine.getAppellation());
         dto.setProducer(wine.getProducer());
         dto.setCru(wine.getCru());
         return dto;
