@@ -1,0 +1,34 @@
+package com.example.springlab1.dto;
+
+public class WineDTO {
+
+    private Long id;
+    private String grapes;
+    private Integer year;
+    private String country;
+    private String region;
+    private String producer;
+    private String cru;
+
+    // Getters and Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getGrapes() { return grapes; }
+    public void setGrapes(String grapes) { this.grapes = grapes; }
+
+    public Integer getYear() { return year; }
+    public void setYear(Integer year) { this.year = year; }
+
+    public String getCountry() { return country; }
+    public void setCountry(String country) { this.country = country; }
+
+    public String getRegion() { return region; }
+    public void setRegion(String region) { this.region = region; }
+
+    public String getProducer() { return producer; }
+    public void setProducer(String producer) { this.producer = producer; }
+
+    public String getCru() { return cru; }
+    public void setCru(String cru) { this.cru = cru; }
+}

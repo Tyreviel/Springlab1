@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Wine</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Edit Wine</h1>
+
+    <form th:action="@{/wines/update}" th:object="${wine}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div>
+            <label for="grapes">Grape(s):</label>
+            <input type="text" th:field="*{grapes}" id="grapes">
+            <div th:if="${#fields.hasErrors('grapes')}" th:errors="*{grapes}" class="error"></div>
+        </div>
+
+        <div>
+            <label for="year">Year:</label>
+            <input type="number" th:field="*{year}" id="year">
+            <div th:if="${#fields.hasErrors('year')}" th:errors="*{year}" class="error"></div>
+        </div>
+
+        <div>
+            <label for="country">Country:</label>
+            <input type="text" th:field="*{country}" id="country">
+            <div th:if="${#fields.hasErrors('country')}" th:errors="*{country}" class="error"></div>
+        </div>
+
+        <div>
+            <label for="region">Region:</label>
+            <input type="text" th:field="*{region}" id="region">
+            <div th:if="${#fields.hasErrors('region')}" th:errors="*{region}" class="error"></div>
+        </div>
+
+        <div>
+            <label for="producer">Producer:</label>
+            <input type="text" th:field="*{producer}" id="producer">
+            <div th:if="${#fields.hasErrors('producer')}" th:errors="*{producer}" class="error"></div>
+        </div>
+
+        <div>
+            <label for="cru">Cru (if applicable):</label>
+            <input type="text" th:field="*{cru}" id="cru">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update Wine</button>
+        <a th:href="@{/wines}" class="btn btn-info">Cancel</a>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+package com.example.springlab1.dto;
+
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+public class CreateWineDTO {
+
+    @NotBlank(message = "Grape(s) cannot be blank")
+    private String grapes;
+
+    @NotNull(message = "Year is required")
+    @Min(value = 1800, message = "Year must be at least 1800")
+    private Integer year;
+
+    @NotBlank(message = "Country cannot be blank")
+    private String country;
+
+    @NotBlank(message = "Region cannot be blank")
+    private String region;
+
+    @NotBlank(message = "Producer cannot be blank")
+    private String producer;
+
+    private String cru;
+
+    // Getters and Setters
+    public String getGrapes() { return grapes; }
+    public void setGrapes(String grapes) { this.grapes = grapes; }
+
+    public Integer getYear() { return year; }
+    public void setYear(Integer year) { this.year = year; }
+
+    public String getCountry() { return country; }
+    public void setCountry(String country) { this.country = country; }
+
+    public String getRegion() { return region; }
+    public void setRegion(String region) { this.region = region; }
+
+    public String getProducer() { return producer; }
+    public void setProducer(String producer) { this.producer = producer; }
+
+    public String getCru() { return cru; }
+    public void setCru(String cru) { this.cru = cru; }
+}

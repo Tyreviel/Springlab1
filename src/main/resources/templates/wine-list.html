@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wine Collection</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Wine Collection (DTO Version)</h1>
+
+    <div class="search-bar">
+        <a th:href="@{/wines/add}" class="btn btn-primary">Add New Wine</a>
+        <form th:action="@{/wines}" method="get" style="display: flex; gap: 10px; flex-grow: 1;">
+            <input type="text" name="search" th:value="${search}" placeholder="Search by country, producer or grapes..." class="search-input">
+            <button type="submit" class="btn btn-info">Search</button>
+            <a th:href="@{/wines}" class="btn btn-info">Clear</a>
+        </form>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Grape(s)</th>
+            <th>Year</th>
+            <th>Country</th>
+            <th>Region</th>
+            <th>Producer</th>
+            <th>Cru</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="wine : ${wines}">
+            <td th:text="${wine.id}"></td>
+            <td th:text="${wine.grapes}"></td>
+            <td th:text="${wine.year}"></td>
+            <td th:text="${wine.country}"></td>
+            <td th:text="${wine.region}"></td>
+            <td th:text="${wine.producer}"></td>
+            <td th:text="${wine.cru}"></td>
+            <td>
+                <a th:href="@{/wines/edit/{id}(id=${wine.id})}" class="btn btn-info">Edit</a>
+                <a th:href="@{/wines/delete/{id}(id=${wine.id})}" class="btn btn-danger" 
+                   onclick="return confirm('Are you sure you want to delete this wine?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div th:if="${totalPages > 1}" class="pagination">
+        <ul>
+            <li th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                <a th:href="@{/wines(page=${i}, search=${search})}" 
+                   th:text="${i + 1}" 
+                   th:class="${currentPage == i ? 'active' : ''}"></a>
+            </li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>
