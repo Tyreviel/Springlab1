@@ -9,6 +9,9 @@ public class UpdateWineDTO {
     @NotNull(message = "ID is required for update")
     private Long id;
 
+    @NotBlank(message = "Name cannot be blank")
+    private String name;
+
     @NotBlank(message = "Grape(s) cannot be blank")
     private String grapes;
 
@@ -32,6 +35,9 @@ public class UpdateWineDTO {
     // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
     public String getGrapes() { return grapes; }
     public void setGrapes(String grapes) { this.grapes = grapes; }

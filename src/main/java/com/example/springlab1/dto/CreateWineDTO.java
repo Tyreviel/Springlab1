@@ -6,6 +6,9 @@ import jakarta.validation.constraints.NotNull;
 
 public class CreateWineDTO {
 
+    @NotBlank(message = "Name cannot be blank")
+    private String name;
+
     @NotBlank(message = "Grape(s) cannot be blank")
     private String grapes;
 
@@ -27,6 +30,9 @@ public class CreateWineDTO {
     private String cru;
 
     // Getters and Setters
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
     public String getGrapes() { return grapes; }
     public void setGrapes(String grapes) { this.grapes = grapes; }
 

@@ -44,6 +44,7 @@ class WineControllerTest {
     @Test
     void createWine_shouldRedirectWhenValid() throws Exception {
         mockMvc.perform(post("/wines/create")
+                .param("name", "Chardonnay Selection")
                 .param("grapes", "Chardonnay")
                 .param("vintageYear", "2020")
                 .param("country", "France")

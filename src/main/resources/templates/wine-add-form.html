@@ -11,6 +11,12 @@
 
     <form th:action="@{/wines/create}" th:object="${wine}" method="post">
         <div>
+            <label for="name">Name:</label>
+            <input type="text" th:field="*{name}" id="name">
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error"></div>
+        </div>
+
+        <div>
             <label for="grapes">Grape(s):</label>
             <input type="text" th:field="*{grapes}" id="grapes">
             <div th:if="${#fields.hasErrors('grapes')}" th:errors="*{grapes}" class="error"></div>

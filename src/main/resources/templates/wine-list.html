@@ -22,6 +22,7 @@
         <thead>
         <tr>
             <th>ID</th>
+            <th>Name</th>
             <th>Grape(s)</th>
             <th>Year</th>
             <th>Country</th>
@@ -35,6 +36,7 @@
         <tbody>
         <tr th:each="wine : ${wines}">
             <td th:text="${wine.id}"></td>
+            <td th:text="${wine.name}"></td>
             <td th:text="${wine.grapes}"></td>
             <td th:text="${wine.vintageYear}"></td>
             <td th:text="${wine.country}"></td>

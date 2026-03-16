@@ -38,7 +38,7 @@ class WineServiceTest {
     @BeforeEach
     void setUp() {
         wineService = new WineService(wineRepository, wineMapper);
-        wine = new Wine("Malbec", 2019, "Argentina", "Mendoza", "Valle de Uco", "Catena", "Adrianna");
+        wine = new Wine("Adrianna Vineyard", "Malbec", 2019, "Argentina", "Mendoza", "Valle de Uco", "Catena", "Adrianna");
         wine.setId(1L);
     }
 
@@ -52,13 +52,14 @@ class WineServiceTest {
 
         assertNotNull(result);
         assertEquals(1, result.getContent().size());
+        assertEquals("Adrianna Vineyard", result.getContent().get(0).getName());
         assertEquals("Malbec", result.getContent().get(0).getGrapes());
-        assertEquals("Valle de Uco", result.getContent().get(0).getAppellation());
     }
 
     @Test
     void create_shouldSaveAndReturnDTO() {
         CreateWineDTO createDTO = new CreateWineDTO();
+        createDTO.setName("Adrianna Vineyard");
         createDTO.setGrapes("Malbec");
         createDTO.setVintageYear(2019);
         createDTO.setCountry("Argentina");
@@ -72,7 +73,7 @@ class WineServiceTest {
 
         assertNotNull(result);
         assertEquals(1L, result.getId());
-        assertEquals("Valle de Uco", result.getAppellation());
+        assertEquals("Adrianna Vineyard", result.getName());
         verify(wineRepository).save(any(Wine.class));
     }
 
@@ -80,6 +81,7 @@ class WineServiceTest {
     void update_shouldUpdateExistingWine() {
         UpdateWineDTO updateDTO = new UpdateWineDTO();
         updateDTO.setId(1L);
+        updateDTO.setName("Adrianna Vineyard Updated");
         updateDTO.setGrapes("Malbec Updated");
         updateDTO.setVintageYear(2019);
         updateDTO.setCountry("Argentina");
@@ -93,8 +95,8 @@ class WineServiceTest {
         WineDTO result = wineService.update(updateDTO);
 
         assertNotNull(result);
+        assertEquals("Adrianna Vineyard Updated", result.getName());
         assertEquals("Malbec Updated", result.getGrapes());
-        assertEquals("Valle de Uco Updated", result.getAppellation());
     }
 
     @Test

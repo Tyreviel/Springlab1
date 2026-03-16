@@ -14,8 +14,8 @@ import java.util.List;
 public interface WineRepository extends JpaRepository<Wine, Long>, ListCrudRepository<Wine, Long> {
     
     // Custom search methods
-    Page<Wine> findByCountryContainingIgnoreCaseOrProducerContainingIgnoreCaseOrGrapesContainingIgnoreCaseOrAppellationContainingIgnoreCase(
-            String country, String producer, String grapes, String appellation, Pageable pageable);
+    Page<Wine> findByCountryContainingIgnoreCaseOrProducerContainingIgnoreCaseOrGrapesContainingIgnoreCaseOrAppellationContainingIgnoreCaseOrNameContainingIgnoreCase(
+            String country, String producer, String grapes, String appellation, String name, Pageable pageable);
             
     List<Wine> findByVintageYear(Integer vintageYear);
     List<Wine> findByCountryIgnoreCase(String country);

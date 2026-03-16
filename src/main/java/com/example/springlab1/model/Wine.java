@@ -13,6 +13,9 @@ public class Wine {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Name cannot be blank")
+    private String name;
+
     @NotBlank(message = "Grape(s) cannot be blank")
     private String grapes;
 
@@ -37,7 +40,8 @@ public class Wine {
     // Constructors
     public Wine() {}
 
-    public Wine(String grapes, Integer vintageYear, String country, String region, String appellation, String producer, String cru) {
+    public Wine(String name, String grapes, Integer vintageYear, String country, String region, String appellation, String producer, String cru) {
+        this.name = name;
         this.grapes = grapes;
         this.vintageYear = vintageYear;
         this.country = country;
@@ -54,6 +58,14 @@ public class Wine {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getGrapes() {
